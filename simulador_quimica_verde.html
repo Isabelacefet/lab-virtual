@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratório Virtual | Química Verde</title>
+<style>
+:root{--bg:#f4f7f5;--ink:#182b25;--muted:#65766e;--green:#176b50;--green2:#dff1e8;--line:#dce6e0;--card:#fff;--gold:#f3c969;--shadow:0 12px 35px rgba(25,55,42,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:#123f32;color:#fff;padding:24px max(22px,calc((100% - 1160px)/2));}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:#b8d8ca;font-weight:700}.tag{border:1px solid #5c8878;border-radius:99px;padding:6px 12px;font-size:12px;color:#d8eee4}
+h1{font-size:clamp(28px,4vw,43px);line-height:1.1;margin:24px 0 10px;max-width:760px}header p{color:#d4e5dc;max-width:700px;margin:0}
+main{max-width:1160px;margin:30px auto;padding:0 20px 60px}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.tab{border:1px solid var(--line);background:#fff;padding:12px 18px;border-radius:12px;font-weight:700;color:var(--muted);cursor:pointer}.tab.active{background:var(--green);border-color:var(--green);color:#fff}
+.layout{display:grid;grid-template-columns: minmax(0,1.35fr) minmax(280px,.8fr);gap:20px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}.eyebrow{color:var(--green);font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase}.card h2{margin:5px 0 8px;font-size:23px}.card h3{margin:0 0 10px;font-size:17px}.muted{color:var(--muted)}.pill{display:inline-block;background:var(--green2);color:var(--green);padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700;margin:4px 4px 0 0}
+.materials{display:grid;grid-template-columns:1fr 1fr;gap:8px}.material{background:#f7faf8;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px}
+.steps{display:grid;gap:10px}.step{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfdfc}.num{flex:0 0 27px;height:27px;border-radius:50%;background:var(--green2);color:var(--green);font-weight:800;display:grid;place-items:center}.step p{margin:0}.btn{border:0;border-radius:10px;background:var(--green);color:#fff;padding:11px 15px;font-weight:750;cursor:pointer}.btn.secondary{background:#e8f1ec;color:var(--green)}.btn:disabled{opacity:.4;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px}input{width:100%;border:1px solid #cbd9d1;border-radius:9px;padding:10px 11px;font:inherit;background:#fff;color:var(--ink)}input:focus{outline:2px solid #a8d7c1;border-color:var(--green)}
+.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{background:#f0f7f3;border:1px solid #d5e9dd;border-radius:12px;padding:14px;margin-top:12px}.result strong{color:var(--green)}.big{font-size:26px;font-weight:850;color:var(--green);line-height:1.2}
+.labscene{background:linear-gradient(145deg,#e8f2ed,#f7faf8);border:1px solid var(--line);border-radius:15px;padding:18px;min-height:190px;display:flex;align-items:center;justify-content:center;gap:22px;overflow:hidden}
+.flask{width:82px;height:112px;border:4px solid #6b9181;border-top:0;border-radius:8px 8px 22px 22px;position:relative;background:linear-gradient(to top,rgba(77,166,125,.35) 0 46%,transparent 46%);text-align:center}
+.flask:before{content:"";position:absolute;width:31px;height:27px;border:4px solid #6b9181;border-bottom:0;left:21px;top:-25px;border-radius:5px 5px 0 0}
+.bubble{width:13px;height:13px;border-radius:50%;background:#fff;border:2px solid #69b8a0;position:absolute;left:32px;bottom:52px;animation:rise 2s infinite ease-in}
+@keyframes rise{0%{transform:translateY(15px);opacity:0}50%{opacity:1}100%{transform:translateY(-28px);opacity:0}}
+.balloon{width:66px;height:83px;border:2px solid #8aa99b;border-radius:50% 50% 45% 45%;background:rgba(255,255,255,.55);position:relative;transition:transform .5s}
+.balloon:after{content:"";position:absolute;bottom:-9px;left:29px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:10px solid #8aa99b}
+.balloon.inflated{transform:scale(1.3,1.18);background:rgba(161,220,192,.3)}
+.magnesium{width:120px;height:13px;border-radius:8px;background:linear-gradient(90deg,#b8c4c1,#eef4f1,#9baaa5);transform:rotate(-15deg);box-shadow:0 3px 5px #aab7b0}
+.flame{font-size:48px;opacity:.15;transition:opacity .3s,transform .3s}.flame.on{opacity:1;transform:scale(1.2)}
+.powder{width:85px;height:25px;border-radius:50% 50% 12px 12px;background:#f4f4ed;border:1px solid #c7c9bc;opacity:.25;transition:opacity .5s}
+.powder.show{opacity:1}
+.notice{border-left:4px solid var(--gold);background:#fff9e9;padding:12px 14px;border-radius:8px;color:#5d4a1d;font-size:13px;margin-top:12px}
+.qa{border-top:1px solid var(--line);padding:12px 0}.qa:first-child{border-top:0}.qa p{margin:4px 0}.answer{color:var(--green);font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.hidden{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.materials{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.fieldgrid,.materials{grid-template-columns:1fr}.card{padding:17px}.labscene{gap:14px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">CEFET/RJ · Laboratório virtual</div><div class="tag">Química A · 2º ano</div></div>
+ <h1>Experimentação Química na perspectiva da Química Verde</h1>
+ <p>Simulador didático dos experimentos de conservação da massa, rendimento da reação e combustão do magnésio.</p>
+</header>
+<main>
+ <nav class="tabs" aria-label="Escolher experimento">
+  <button class="tab active" id="tab1" onclick="showExp(1)">01 · Conservação da massa</button>
+  <button class="tab" id="tab2" onclick="showExp(2)">02 · Combustão do magnésio</button>
+ </nav>
+
+ <section id="exp1">
+  <div class="layout">
+   <div>
+    <article class="card">
+     <div class="eyebrow">Experimento 01</div>
+     <h2>Conservação da massa e rendimento da reação</h2>
+     <p class="muted">Reação entre ácido clorídrico e bicarbonato de sódio. O gás carbônico formado fica inicialmente retido na bexiga.</p>
+     <span class="pill">Estequiometria</span><span class="pill">Lei de Lavoisier</span><span class="pill">Rendimento</span>
+     <h3 style="margin-top:20px">Materiais e reagentes</h3>
+     <div class="materials">
+      <div class="material">Proveta de 25 mL</div><div class="material">Bexiga e elástico</div>
+      <div class="material">Vidro de relógio</div><div class="material">Balança analítica</div>
+      <div class="material">Funil, pinça e espátula</div><div class="material">Bicarbonato de sódio (NaHCO₃)</div>
+      <div class="material">Solução de HCl a 10%</div><div class="material">10 mL de solução ácida</div>
+     </div>
+    </article>
+    <article class="card">
+     <h3>Etapas da simulação</h3>
+     <div class="steps">
+      <div class="step"><span class="num">1</span><p>Coloque <b>10 mL de HCl a 10%</b> na proveta.</p></div>
+      <div class="step"><span class="num">2</span><p>Pese <b>0,5 g de bicarbonato de sódio</b> e transfira-o para uma bexiga vazia.</p></div>
+      <div class="step"><span class="num">3</span><p>Prenda a bexiga à boca da proveta com o elástico, sem deixar o bicarbonato cair.</p></div>
+      <div class="step"><span class="num">4</span><p>Registre a massa do sistema 1. Depois, levante a bexiga para o bicarbonato entrar em contato com o ácido.</p></div>
+      <div class="step"><span class="num">5</span><p>Observe a formação de gás e registre a massa do sistema 2.</p></div>
+      <div class="step"><span class="num">6</span><p>Retire a bexiga e deixe o gás escapar. Pese o sistema 3 e calcule a massa de CO₂ liberada.</p></div>
+     </div>
+     <div class="notice">Simulação virtual: não utilize substâncias químicas reais. A prática presencial com ácido deve seguir o roteiro e a supervisão do professor.</div>
+    </article>
+   </div>
+   <aside>
+    <article class="card">
+     <h3>Bancada virtual</h3>
+     <div class="labscene"><div class="flask" id="flask1"><span class="bubble hidden" id="bubble1"></span></div><div class="balloon" id="balloon1"></div></div>
+     <p class="muted" id="sceneText1">Sistema montado. Inicie a reação para observar a liberação de gás.</p>
+     <div class="actions"><button class="btn" id="react1" onclick="reactOne()">Iniciar reação</button><button class="btn secondary" onclick="resetOne()">Reiniciar</button></div>
+    </article>
+    <article class="card">
+     <h3>Registro das massas</h3>
+     <p class="muted">Digite os valores medidos no laboratório ou use valores de exemplo para testar os cálculos.</p>
+     <label for="m1">Massa do sistema 1 (g)</label><input id="m1" type="number" step="0.001" placeholder="Ex.: 125,000">
+     <label for="m2">Massa do sistema 2 (g)</label><input id="m2" type="number" step="0.001" placeholder="Ex.: 125,000">
+     <label for="m3">Massa do sistema 3 (g)</label><input id="m3" type="number" step="0.001" placeholder="Ex.: 124,738">
+     <div class="actions"><button class="btn" onclick="calcOne()">Calcular resultados</button><button class="btn secondary" onclick="exampleOne()">Usar exemplo</button></div>
+     <div id="out1" class="result hidden" aria-live="polite"></div>
+    </article>
+    <article class="card">
+     <h3>Reação química</h3>
+     <p><b>HCl + NaHCO₃ → NaCl + H₂O + CO₂</b></p>
+     <p class="muted">Equação balanceada: 1 : 1 : 1 : 1 : 1.</p>
+     <div class="qa"><b>Qual gás é formado?</b><p class="answer">Dióxido de carbono (CO₂), um óxido de caráter ácido.</p></div>
+     <div class="qa"><b>O que acontece com a massa?</b><p class="answer">Em um sistema fechado, a massa total se conserva. Quando o CO₂ escapa, a massa medida do conjunto diminui.</p></div>
+    </article>
+   </aside>
+  </div>
+ </section>
+
+ <section id="exp2" class="hidden">
+  <div class="layout">
+   <div>
+    <article class="card">
+     <div class="eyebrow">Experimento 02</div>
+     <h2>Combustão do magnésio e função inorgânica</h2>
+     <p class="muted">O magnésio reage com o oxigênio do ar, formando óxido de magnésio. Em contato com água, o produto forma hidróxido de magnésio, de caráter básico.</p>
+     <span class="pill">Combustão</span><span class="pill">Óxidos</span><span class="pill">Bases</span>
+     <h3 style="margin-top:20px">Materiais e reagentes</h3>
+     <div class="materials">
+      <div class="material">Vidro de relógio</div><div class="material">Fita de magnésio</div>
+      <div class="material">Pinça grande</div><div class="material">Balança analítica</div>
+      <div class="material">Água</div><div class="material">Fenolftaleína</div>
+      <div class="material">Maçarico (uso pelo professor)</div><div class="material">Algumas gotas de água e 2 gotas de indicador</div>
+     </div>
+    </article>
+    <article class="card">
+     <h3>Etapas da simulação</h3>
+     <div class="steps">
+      <div class="step"><span class="num">1</span><p>Registre a massa inicial da fita de magnésio (Mg).</p></div>
+      <div class="step"><span class="num">2</span><p>Registre a massa do vidro de relógio vazio.</p></div>
+      <div class="step"><span class="num">3</span><p>Na prática presencial, somente o professor, com pinça e proteção adequadas, realiza a combustão e recolhe o produto no vidro de relógio.</p></div>
+      <div class="step"><span class="num">4</span><p>Após esfriar, registre a massa do conjunto (vidro + produto) e calcule a massa do MgO.</p></div>
+      <div class="step"><span class="num">5</span><p>Calcule a massa de oxigênio incorporada, a quantidade de matéria de O₂ e seu volume nas CNTP.</p></div>
+      <div class="step"><span class="num">6</span><p>Adicione água e fenolftaleína. Observe a mudança de cor e classifique o produto formado.</p></div>
+     </div>
+     <div class="notice">A combustão do magnésio produz luz muito intensa e exige proteção ocular e supervisão do professor. Esta página apenas simula o fenômeno; não reproduza a queima por conta própria.</div>
+    </article>
+   </div>
+   <aside>
+    <article class="card">
+     <h3>Bancada virtual</h3>
+     <div class="labscene"><div class="magnesium" id="mgStrip"></div><div class="flame" id="flame2">♨</div><div class="powder" id="powder2"></div></div>
+     <p class="muted" id="sceneText2">Fita de magnésio pronta para a etapa de combustão simulada.</p>
+     <div class="actions"><button class="btn" id="burn2" onclick="burnTwo()">Simular combustão</button><button class="btn secondary" onclick="resetTwo()">Reiniciar</button></div>
+     <div class="actions"><button class="btn secondary" onclick="addWater()">Adicionar água + fenolftaleína</button></div>
+     <div id="indicator" class="result hidden">A solução fica <strong>rosa</strong>: a fenolftaleína indica meio básico.</div>
+    </article>
+    <article class="card">
+     <h3>Registro das massas e cálculos</h3>
+     <p class="muted">Informe as medidas obtidas. O cálculo considera a massa de oxigênio como a diferença entre a massa do produto e a massa inicial do magnésio.</p>
+     <div class="fieldgrid">
+      <div><label for="mg">Massa de Mg (g)</label><input id="mg" type="number" step="0.001" placeholder="Ex.: 0,120"></div>
+      <div><label for="glass">Massa do vidro (g)</label><input id="glass" type="number" step="0.001" placeholder="Ex.: 35,000"></div>
+      <div><label for="combo">Massa do conjunto (g)</label><input id="combo" type="number" step="0.001" placeholder="Ex.: 35,199"></div>
+     </div>
+     <div class="actions"><button class="btn" onclick="calcTwo()">Calcular resultados</button><button class="btn secondary" onclick="exampleTwo()">Usar exemplo</button></div>
+     <div id="out2" class="result hidden" aria-live="polite"></div>
+    </article>
+    <article class="card">
+     <h3>Reações químicas</h3>
+     <div class="qa"><b>Combustão do magnésio</b><p>2 Mg + O₂ → 2 MgO</p></div>
+     <div class="qa"><b>Reação do produto com água</b><p>MgO + H₂O → Mg(OH)₂</p></div>
+     <div class="qa"><b>Caráter do produto após adicionar água</b><p class="answer">Básico. A formação de Mg(OH)₂ deixa o meio básico e a fenolftaleína fica rosa.</p></div>
+    </article>
+   </aside>
+  </div>
+ </section>
+ <footer>Simulador educacional · Química A · Conteúdo baseado no roteiro de laboratório do 2º trimestre.</footer>
+</main>
+<script>
+function showExp(n){document.getElementById('exp1').classList.toggle('hidden',n!==1);document.getElementById('exp2').classList.toggle('hidden',n!==2);document.getElementById('tab1').classList.toggle('active',n===1);document.getElementById('tab2').classList.toggle('active',n===2)}
+function reactOne(){document.getElementById('balloon1').classList.add('inflated');document.getElementById('bubble1').classList.remove('hidden');document.getElementById('sceneText1').textContent='Efervescência observada: o CO₂ é produzido e infla a bexiga. O sistema permanece fechado.';document.getElementById('react1').disabled=true}
+function resetOne(){document.getElementById('balloon1').classList.remove('inflated');document.getElementById('bubble1').classList.add('hidden');document.getElementById('sceneText1').textContent='Sistema montado. Inicie a reação para observar a liberação de gás.';document.getElementById('react1').disabled=false;document.getElementById('out1').classList.add('hidden')}
+function val(id){return Number(document.getElementById(id).value)}
+function fmt(x,d=3){return x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function calcOne(){
+ let a=val('m1'),b=val('m2'),c=val('m3'),out=document.getElementById('out1');
+ if(['m1','m2','m3'].some(id=>document.getElementById(id).value==='')||![a,b,c].every(Number.isFinite)){out.innerHTML='Preencha as três massas para realizar os cálculos.';out.classList.remove('hidden');return}
+ let gas=a-c, theoretical=.5*(44.01/84.01), yieldv=gas/theoretical*100, change=b-a;
+ out.innerHTML=`<div><span class="muted">Variação da massa do sistema fechado (sistema 2 − sistema 1)</span><div class="big">${fmt(change)} g</div></div><hr style="border:0;border-top:1px solid #d5e9dd;margin:12px 0"><p><b>Massa experimental de CO₂ (sistema 1 − sistema 3):</b> ${fmt(gas)} g</p><p><b>Massa teórica máxima de CO₂:</b> ${fmt(theoretical)} g</p><p><b>Rendimento estimado:</b> ${fmt(yieldv,1)}%</p><p class="muted">Estimativa baseada em 0,500 g de NaHCO₃ e HCl em excesso. Se a massa experimental for negativa ou o rendimento ultrapassar 100%, revise as medidas e as condições do experimento.</p><p><b>Interpretação:</b> ${Math.abs(change)<.01?'A massa do sistema fechado permaneceu aproximadamente constante.':'A diferença entre as massas pode indicar erro de medição ou perda/entrada de material.'} Após a saída do gás, a massa do conjunto diminui.</p>`;
+ out.classList.remove('hidden')
+}
+function exampleOne(){document.getElementById('m1').value='125.000';document.getElementById('m2').value='125.000';document.getElementById('m3').value='124.738';calcOne()}
+function resetTwo(){document.getElementById('flame2').classList.remove('on');document.getElementById('powder2').classList.remove('show');document.getElementById('mgStrip').style.opacity='1';document.getElementById('sceneText2').textContent='Fita de magnésio pronta para a etapa de combustão simulada.';document.getElementById('indicator').classList.add('hidden');document.getElementById('burn2').disabled=false;document.getElementById('out2').classList.add('hidden')}
+function burnTwo(){document.getElementById('flame2').classList.add('on');document.getElementById('mgStrip').style.opacity='.15';document.getElementById('powder2').classList.add('show');document.getElementById('sceneText2').textContent='Combustão simulada: o magnésio reage com O₂ e forma um sólido branco, MgO.';document.getElementById('burn2').disabled=true}
+function addWater(){if(!document.getElementById('powder2').classList.contains('show')){document.getElementById('sceneText2').textContent='Primeiro simule a combustão para formar o MgO.';return}document.getElementById('indicator').classList.remove('hidden');document.getElementById('sceneText2').textContent='Após água e fenolftaleína: meio básico, indicado pela coloração rosa.'}
+function calcTwo(){
+ let m=val('mg'),g=val('glass'),c=val('combo'),out=document.getElementById('out2');
+ if(['mg','glass','combo'].some(id=>document.getElementById(id).value==='')){out.textContent='Preencha as três massas para realizar os cálculos.';out.classList.remove('hidden');return}
+ let product=c-g,oxygen=product-m,moles=oxygen/32,volume=moles*22.4;
+ if(product<=0||oxygen<=0){out.innerHTML='Confira as massas: o conjunto deve ser maior que o vidro vazio, e a massa de MgO deve ser maior que a massa inicial de Mg.';out.classList.remove('hidden');return}
+ out.innerHTML=`<p><b>Massa de MgO formado:</b> ${fmt(product)} g</p><p><b>Massa de oxigênio capturada:</b> ${fmt(oxygen)} g</p><p><b>Quantidade de matéria de O₂:</b> ${fmt(moles,5)} mol</p><p><b>Volume de O₂ nas CNTP:</b> ${fmt(volume*1000,1)} mL (${fmt(volume,4)} L)</p><p class="muted">Cálculos: m(MgO) = massa do conjunto − massa do vidro; m(O₂) = m(MgO) − m(Mg); n(O₂) = m(O₂) ÷ 32 g/mol; V = n × 22,4 L/mol.</p>`;
+ out.classList.remove('hidden')
+}
+function exampleTwo(){document.getElementById('mg').value='.120';document.getElementById('glass').value='35.000';document.getElementById('combo').value='35.199';calcTwo()}
+</script>
+</body>
+</html>
